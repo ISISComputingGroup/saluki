@@ -19,7 +19,7 @@ tokio = { version = "1.51.0", features = ["full"] }
 futures = "0.3.32"
 
 [target.'cfg(windows)'.dependencies]
-rdkafka = { version="0.39.0", features = ["cmake_build"] }
+rdkafka = { version="0.40.0", features = ["cmake_build"] }
 
 [target.'cfg(unix)'.dependencies]
 rdkafka = { version="0.39.0", features = ["cmake_build", "curl", "ssl-vendored"] }
