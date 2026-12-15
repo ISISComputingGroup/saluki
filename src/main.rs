@@ -105,12 +105,12 @@ enum Commands {
         /// Maximum detector ID
         #[arg(long, default_value = "1000")]
         det_max: i32,
-        /// Veto probabilities
-        #[arg(long, num_args = 0..VETO_COUNT+1, value_delimiter = ' ')]
-        veto_probability: Vec<f64>,
         /// Enabled vetoes
         #[arg(long, num_args = 0..VETO_COUNT+1, value_delimiter = ' ')]
         enabled_vetoes: Vec<bool>,
+        /// Veto probabilities
+        #[arg(long, num_args = 0..VETO_COUNT+1, value_delimiter = ' ', requires="enabled_vetoes")]
+        veto_probability: Vec<f64>,
         /// Veto names
         #[arg(long, num_args = 0..VETO_COUNT+1, value_delimiter = ' ')]
         veto_names: Vec<String>,
